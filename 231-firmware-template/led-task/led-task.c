@@ -62,6 +62,22 @@ void led_task_set_state(led_state_t state)
     }
 }
 
+void led_task_next_state()
+{
+    switch (led_state)
+    {
+        case LED_STATE_OFF:
+            led_task_set_state(LED_STATE_ON);
+            break;
+        case LED_STATE_ON:
+            led_task_set_state(LED_STATE_BLINK);
+            break;
+        case LED_STATE_BLINK:
+            led_task_set_state(LED_STATE_OFF);
+            break;
+    }
+}
+
 bool period_elapsed(uint64_t *last_us, uint64_t period_us)
 {
     uint64_t now_us = time_us_64();

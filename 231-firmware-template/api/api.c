@@ -12,6 +12,7 @@
 
 #include "device.h"
 #include "led-task.h"
+#include "button-task.h"
 #include "log.h"
 #include "profiling.h"
 
@@ -162,6 +163,13 @@ static void cmd_led_period(const command_t *command)
     print_led_state();
 }
 
+static void cmd_button(const command_t *command)
+{
+    static const char *const states[] = {"released", "pressed"};
+    printf("button: %s, presses: %u\n", button_task_is_pressed() ? states[1] : states[0], (unsigned)button_task_get_press_count());
+    return;
+}
+
 // обработчик команды: получает имя и аргументы
 typedef void (*api_callback_t)(const command_t *command);
 
@@ -184,6 +192,8 @@ const api_command_t api_commands[] = {
     { "led_disable", "turn led off", cmd_led_disable },
     { "led_blink", "blink led", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
+
+    { "button", "button state and presses", cmd_button },
 };
 
 const uint api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
