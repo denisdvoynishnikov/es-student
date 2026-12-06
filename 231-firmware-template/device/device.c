@@ -28,7 +28,7 @@ void device_info(void)
     uint32_t manufacturer = (id & SYSINFO_CHIP_ID_MANUFACTURER_BITS) >> SYSINFO_CHIP_ID_MANUFACTURER_LSB;
     uint32_t part         = (id & SYSINFO_CHIP_ID_PART_BITS) >> SYSINFO_CHIP_ID_PART_LSB;
     uint32_t revision     = (id & SYSINFO_CHIP_ID_REVISION_BITS) >> SYSINFO_CHIP_ID_REVISION_LSB;
-    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", manufacturer, part, revision);
+    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", (unsigned)manufacturer, (unsigned)part, (unsigned)revision);
 
     printf("pico-sdk: %s\n", PICO_SDK_VERSION_STRING);
 }

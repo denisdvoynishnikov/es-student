@@ -6,7 +6,7 @@
 #include "api.h"
 #include "stdio-text-protocol.h"
 
-#include "led.h"
+#include "led-task.h"
 #include "profiling.h"
 
 int main()
@@ -14,7 +14,7 @@ int main()
     stdio_init_all();
     stdio_text_protocol_init();
 
-    led_init();
+    led_task_init();
 
     profiling_init();
   
@@ -25,5 +25,6 @@ int main()
         {
             api_handle(command);
         }
+        led_task_handle();
     }
 }

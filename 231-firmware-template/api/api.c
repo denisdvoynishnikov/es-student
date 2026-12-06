@@ -11,14 +11,12 @@
 #include "pico/stdlib.h"
 
 #include "device.h"
-#include "led.h"
+#include "led-task.h"
 #include "log.h"
 #include "profiling.h"
 
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
-
-
 
 static bool parse_u32(const char *text, uint32_t *value)
 {
@@ -40,21 +38,6 @@ static bool parse_u32(const char *text, uint32_t *value)
 
     *value = (uint32_t)number;
     return true;
-}
-
-const uint BLINK_HALF_PERIOD_MS = 500;
-
-uint64_t last_toggle_us = 0;
-
-static void blink(void)
-{
-    uint64_t now_us = time_us_64();
-
-    if (now_us - last_toggle_us >= BLINK_HALF_PERIOD_MS * 1000)
-    {
-        last_toggle_us = now_us;
-        led_toggle();
-    }
 }
 
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
@@ -125,6 +108,60 @@ static void cmd_main_time_reset(const command_t *command)
     printf("max reset\n");
 }
 
+static void print_led_state(void)
+{
+    //массив констант текста из enum
+    static const char *const names[] = {"off", "on", "blink"};
+    //форматка печати led: <состояние>, period <период> ms, состояние — off | on | blink
+    printf("led: %s, period: %lu ms\n", names[led_task_get_state()], (unsigned long)led_task_get_period_ms());
+    return;
+}
+
+static void cmd_led_enable(const command_t *command)
+{
+    // вызвать функцию менющую состояние светодиода
+    led_task_set_state(LED_STATE_ON);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
+static void cmd_led_disable(const command_t *command)
+{
+    // вызвать функцию менющую состояние светодиода
+    led_task_set_state(LED_STATE_OFF);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
+static void cmd_led_blink(const command_t *command)
+{
+    // вызвать функцию менющую состояние светодиода
+    led_task_set_state(LED_STATE_BLINK);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
+static void cmd_led_period(const command_t *command)
+{
+    uint32_t period_ms;
+
+    if (command->argc != 1 || !parse_u32(command->argv[0], &period_ms))
+    {
+        printf("error: usage led_period <period_ms>\n");
+        return;
+    }
+
+    // годится ли такой период, решает задача светодиода
+    if (!led_task_set_period_ms(period_ms))
+    {
+        printf("error: period_ms must be greater than 0\n");
+        return;
+    }
+
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
 // обработчик команды: получает имя и аргументы
 typedef void (*api_callback_t)(const command_t *command);
 
@@ -142,6 +179,11 @@ const api_command_t api_commands[] = {
     { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
+
+    { "led_enable", "turn led on", cmd_led_enable },
+    { "led_disable", "turn led off", cmd_led_disable },
+    { "led_blink", "blink led", cmd_led_blink },
+    { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
 };
 
 const uint api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
