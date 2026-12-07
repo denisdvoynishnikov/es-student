@@ -13,6 +13,8 @@
 #include "device.h"
 #include "led-task.h"
 #include "button-task.h"
+#include "pi-task.h"
+
 #include "log.h"
 #include "profiling.h"
 
@@ -39,52 +41,6 @@ static bool parse_u32(const char *text, uint32_t *value)
 
     *value = (uint32_t)number;
     return true;
-}
-
-// прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
-// 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
-const uint CALC_PI_TERMS = 1000000;
-
-static double calc_pi(int n)
-{
-    double sum = 0.0;
-    double sign = 1.0;
-
-    for (int k = 0; k < n; k++) {
-        // Прибавить очередной член ряда: ±1 / (2k + 1)
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
-    }
-
-    // Сумма ряда равна π/4
-    return 4.0 * sum;
-}
-
-volatile double pi_result;
-
-static void cmd_calc_pi(const command_t *command)
-{
-    uint32_t terms = CALC_PI_TERMS;
-
-    if (command->argc != 1 || !parse_u32(command->argv[0], &terms))
-    {
-        printf("error: usage calc_pi [terms]\n");
-        return;
-    }
-
-    // годится ли такой период, решает задача светодиода
-    if (terms == 0)
-    {
-        printf("error: terms must be greater than 0\n");
-        return;
-    }
-
-    uint64_t start_us = time_us_64();
-    pi_result = calc_pi(terms);
-    uint64_t spent_us = time_us_64() - start_us;
-
-    printf("pi: %.9f\n", pi_result);
-    printf("time: %llu ms\n", spent_us / 1000);
 }
 
 static void cmd_info(const command_t *command)
@@ -170,6 +126,64 @@ static void cmd_button(const command_t *command)
     return;
 }
 
+static void cmd_pi_start(const command_t *command)
+{
+    uint32_t terms = PI_DEFAULT_TERMS;
+
+    if (command->argc > 1)
+    {
+        printf("error: usage pi_start [<terms>]\n");
+        return;
+    }
+
+    if (command->argc == 1 && !parse_u32(command->argv[0], &terms))
+    {
+        printf("error: usage pi_start [<terms>]\n");
+        return;
+    }
+
+    if (terms == 0)
+    {
+        printf("error: terms must be greater than 0\n");
+        return;
+    }
+
+    if (!pi_task_start(terms))
+    {
+        printf("error: pi is busy\n");
+        return;
+    }
+    printf("pi: started, %lu terms\n", (unsigned long)terms);
+}
+
+static void cmd_pi(const command_t *command)
+{
+    pi_calc_state_t pi_calc_state = pi_task_get_state();
+    double pi_result = 0;
+    uint32_t pi_spent_ms = 0;
+    
+    switch (pi_calc_state)
+    {
+        case PI_CALC_IDLE:
+            printf("pi: not started\n");
+            break;
+
+        case PI_CALC_RUNNING:
+            printf("pi: running\n");
+            break;
+            
+        case PI_CALC_READY:
+            if (pi_task_get_result(&pi_result, &pi_spent_ms))
+            {
+                printf("pi: %.9f in %lu ms\n", pi_result, (unsigned long)pi_spent_ms);
+            }
+            else
+            {
+                printf("error: unknown\n");
+            }
+    }
+}
+
 // обработчик команды: получает имя и аргументы
 typedef void (*api_callback_t)(const command_t *command);
 
@@ -184,7 +198,7 @@ typedef struct
 const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
-    { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
+    //{ "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
 
@@ -194,6 +208,9 @@ const api_command_t api_commands[] = {
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
 
     { "button", "button state and presses", cmd_button },
+
+    { "pi_start", "start pi calculation: pi_start [<terms>]", cmd_pi_start },
+    { "pi", "pi result or calculation state", cmd_pi },
 };
 
 const uint api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

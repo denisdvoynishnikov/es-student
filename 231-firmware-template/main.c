@@ -8,6 +8,7 @@
 
 #include "led-task.h"
 #include "button-task.h"
+#include "pi-task.h"
 #include "profiling.h"
 
 int main()
@@ -17,6 +18,7 @@ int main()
 
     led_task_init();
     button_task_init();
+    pi_task_init();
 
     profiling_init();
   
@@ -29,5 +31,6 @@ int main()
         }
         led_task_handle();
         button_task_handle();
+        pi_task_handle();
     }
 }
