@@ -4,6 +4,15 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
+typedef enum {
+    BUTTON_RELEASED,
+    BUTTON_RISING,
+    BUTTON_PRESSED,
+    BUTTON_FALLING,
+} button_debounce_state_t;
+
+static button_debounce_state_t button_debounce_state;
+
 #define BUTTON_PIN  15
 #define BUTTON_DEBOUNCE_US 20000
 
@@ -22,6 +31,7 @@ static void button_pin_init()
 void button_task_init(void)
 {
     button_pin_init();
+	button_debounce_state = BUTTON_RELEASED;
     button_press_counter = 0;
     button_pin_stable = true;
 }
@@ -58,6 +68,14 @@ void button_task_handle(void)
         {
             button_pin_stable = true;  
         }
+    }
+    
+    switch (button_debounce_state)
+    {
+        case BUTTON_RELEASED:
+        case BUTTON_PRESSED:
+        case BUTTON_RISING:
+        case BUTTON_FALLING:
     }
 }
 
