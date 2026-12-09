@@ -31,11 +31,11 @@ int main()
     button_task_init();
     pi_task_init();
 
-    profiling_init(STOPWATCH_LOOP, "loop");
-    profiling_init(STOPWATCH_COMMAND, "command");
-    profiling_init(STOPWATCH_LED, "led");
-    profiling_init(STOPWATCH_BUTTON, "button");
-    profiling_init(STOPWATCH_PI, "pi");
+    profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
+    profiling_stopwatch_init(STOPWATCH_COMMAND, "command");
+    profiling_stopwatch_init(STOPWATCH_LED, "led");
+    profiling_stopwatch_init(STOPWATCH_BUTTON, "button");
+    profiling_stopwatch_init(STOPWATCH_PI, "pi");
     
     LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION);
 

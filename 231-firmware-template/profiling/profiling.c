@@ -14,7 +14,7 @@ typedef struct {
 
 static profiling_stopwatch_t stopwatch[PROFILING_STOPWATCH_NUMBER];
 
-void profiling_init(uint32_t id, const char *name)
+void profiling_stopwatch_init(uint32_t id, const char *name)
 {
     if (id < PROFILING_STOPWATCH_NUMBER)
     {

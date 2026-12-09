@@ -14,7 +14,7 @@ typedef struct {
     uint32_t max_us;
 } profiling_result_t;
 
-void profiling_init(uint32_t id, const char *name);
+void profiling_stopwatch_init(uint32_t id, const char *name);
 
 void profiling_start(uint32_t id);
 void profiling_stop(uint32_t id);
