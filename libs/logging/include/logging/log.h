@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdio.h>
+#include <stdint.h>
 
 #define LOG_LEVEL_ERR 1
 #define LOG_LEVEL_INF 2

@@ -1,11 +1,11 @@
 #pragma once
 
+#include <stdint.h>
+
 // по умолчанию профилирование включено
 #ifndef PROFILING_ENABLED
 #define PROFILING_ENABLED 1
 #endif
-
-#include "pico/stdlib.h"
 
 #ifndef PROFILING_STOPWATCH_NUMBER
 #define PROFILING_STOPWATCH_NUMBER 8
