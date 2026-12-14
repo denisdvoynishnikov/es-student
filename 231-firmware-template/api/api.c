@@ -10,13 +10,15 @@
 
 #include "pico/stdlib.h"
 
-#include "device.h"
+#include "firmware.h"
+
+#include "device/device.h"
 #include "led-task.h"
 #include "button-task.h"
 #include "pi-task.h"
-#include "profiling.h"
+#include "profiling/profiling.h"
 
-#include "log.h"
+#include "logging/log.h"
 
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
@@ -48,10 +50,10 @@ static void cmd_info(const command_t *command)
     device_info_t info;
     device_get_info(&info);
     
-    printf("name: %s\n", DEVICE_NAME);
+    printf("name: %s\n", FIRMWARE_NAME);
     printf("version: %s\n", FIRMWARE_VERSION);
-    printf("project: %s\n", DEVICE_PROJECT);
-    printf("repo: %s\n", DEVICE_REPO);
+    printf("project: %s\n", FIRMWARE_PROJECT);
+    printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board);
     printf("serial: %s\n", info.board_id);
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", (unsigned)info.manufacturer, (unsigned)info.part, (unsigned)info.revision);
@@ -60,7 +62,7 @@ static void cmd_info(const command_t *command)
 
 static void cmd_uptime(const command_t *command)
 {
-    printf("uptime: %llu ms\n", time_us_64() / 1000);
+    printf("uptime: %llu ms\n", systime_period_elapsed() / 1000);
 }
 
 static void print_led_state(void)
@@ -184,6 +186,7 @@ static void cmd_pi(const command_t *command)
 
 static void cmd_profiling(const command_t *command)
 {
+#if PROFILING_ENABLED
     profiling_result_t res;
 
     for (int id = 0; id < PROFILING_STOPWATCH_NUMBER; id++)
@@ -193,7 +196,9 @@ static void cmd_profiling(const command_t *command)
             printf("%-10s count %-10lu mean %.2f us  max %lu us\n", res.name, (unsigned long)res.cycles, res.avg_us, (unsigned long)res.max_us);
         }
     }
-    
+#else
+    printf("profiling is disabled in this build\n");
+#endif
 }
 
 static void cmd_profiling_reset(const command_t *command)

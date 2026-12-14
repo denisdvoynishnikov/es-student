@@ -3,6 +3,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
+#include "systime/systime.h"
 // Состояние задачи: внутреннее связывание, только для этого файла
 #define LED_HALF_PERIOD_US 500000
 
@@ -78,25 +79,6 @@ void led_task_next_state()
     }
 }
 
-bool period_elapsed(uint64_t *last_us, uint64_t period_us)
-{
-    uint64_t now_us = time_us_64();
-
-    if (now_us - *last_us < period_us) {
-        return false;
-    }
-
-    // Следующее срабатывание отсчитывается от прошлого, а не от «сейчас»
-    *last_us += period_us;
-
-    // Отстали больше чем на период: не догонять, а начать отсчёт заново
-    if (now_us - *last_us >= period_us) {
-        *last_us = now_us;
-    }
-
-    return true;
-}
-
 void led_task_handle(void)
 {
     switch (led_state) {
@@ -105,7 +87,7 @@ void led_task_handle(void)
         // Светодиод установлен при входе в состояние, делать нечего
         break;
     case LED_STATE_BLINK:
-        if (period_elapsed(&last_toggle_us, half_period_us)) {
+        if (systime_period_elapsed(&last_toggle_us, half_period_us)) {
             gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));
         }
         break;

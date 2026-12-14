@@ -1,4 +1,4 @@
-#include "profiling.h"
+#include "profiling/profiling.h"
 
 #include <stdio.h>
 
@@ -22,6 +22,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
     }
 }
 
+#if PROFILING_ENABLED
 void profiling_start(uint32_t id)
 {
     if (id < PROFILING_STOPWATCH_NUMBER && stopwatch[id].name != NULL)
@@ -42,6 +43,7 @@ void profiling_stop(uint32_t id)
         stopwatch[id].cycles++;
     }
 }
+#endif
 
 // false — секундомер с таким номером не заведён
 bool profiling_get(uint32_t id, profiling_result_t *result)

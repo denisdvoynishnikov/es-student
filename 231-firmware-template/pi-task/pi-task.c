@@ -2,11 +2,6 @@
 
 #include "pico/stdlib.h"
 
-#include <stdint.h>
-#include <stdbool.h>
-
-#include "log.h"
-
 // член ряда стоит около 585 тактов, при 125 МГц это 4,7 мкс;
 // 100 членов — около 0,5 мс на вызов обработчика
 #define PI_TERMS_PER_CALL 100
