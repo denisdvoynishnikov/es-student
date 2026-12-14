@@ -43,7 +43,7 @@ void button_task_handle(void)
     button_pin_state = (button_pin_state != button_pin_state_changed);
 
     // читаем часы
-    uint64_t now_us = time_us_64();
+    uint64_t now_us = systime_us();
 
     if (button_pin_stable)
     {

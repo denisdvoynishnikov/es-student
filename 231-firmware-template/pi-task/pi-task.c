@@ -35,7 +35,7 @@ bool pi_task_start(uint32_t terms)
     pi_sign = 1.0;
 
     pi_calc_state = PI_CALC_RUNNING;
-    pi_calc_tic_us = time_us_64();
+    pi_calc_tic_us = systime_us();
     return true;
 }
 
@@ -56,7 +56,7 @@ void pi_task_handle(void)
     if (pi_k == pi_n) {
         pi_result = 4.0 * pi_sum;
         pi_calc_state = PI_CALC_READY;
-        pi_calc_toc_us = time_us_64();
+        pi_calc_toc_us = systime_us();
     }
 }
 
