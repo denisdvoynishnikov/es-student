@@ -1,22 +1,16 @@
-#include <stdio.h>
-#include <string.h>
 
-#include "pico/stdlib.h"
-
-
-#include "api.h"
-
+#include "api/api.h"
+#include "platform/platform.h"
 #include "firmware.h"
 
-#include "device/device.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "logging/log.h"
 #include "profiling/profiling.h"
 
 
-#include "led-task.h"
-#include "button-task.h"
-#include "pi-task.h"
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
+#include "pi-task/pi-task.h"
 
 enum {
     STOPWATCH_LOOP,
@@ -28,11 +22,12 @@ enum {
 
 int main()
 {
-    stdio_init_all();
+    platform_init();
+
     stdio_text_protocol_init();
 
     led_task_init();
-    button_task_init();
+    button_task_init(led_task_next_state);
     pi_task_init();
 
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");

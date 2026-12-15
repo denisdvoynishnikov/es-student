@@ -1,6 +1,9 @@
-#include "pi-task.h"
+#include "pi-task/pi-task.h"
 
-#include "pico/stdlib.h"
+#include "systime/systime.h"
+
+#include <stdint.h>
+#include <stdbool.h>
 
 // член ряда стоит около 585 тактов, при 125 МГц это 4,7 мкс;
 // 100 членов — около 0,5 мс на вызов обработчика
@@ -48,7 +51,7 @@ void pi_task_handle(void)
     // Очередная порция членов ряда, но не дальше последнего
     int end = (pi_n - pi_k) > PI_TERMS_PER_CALL ? PI_TERMS_PER_CALL : (pi_n - pi_k);
     
-    for (uint i = 0; i < end; i++) {
+    for (int i = 0; i < end; i++) {
         pi_sum += pi_sign / (2.0 * pi_k++ + 1.0);
         pi_sign = -pi_sign;
     }

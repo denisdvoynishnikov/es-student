@@ -1,8 +1,11 @@
-#include "button-task.h"
-#include "led-task.h"
+#include "button-task/button-task.h"
 
-#include "pico/stdlib.h"
-#include "hardware/gpio.h"
+#include "platform/platform.h"
+#include "systime/systime.h"
+
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
 
 typedef enum {
     BUTTON_RELEASED,
@@ -13,7 +16,6 @@ typedef enum {
 
 static button_debounce_state_t button_debounce_state;
 
-#define BUTTON_PIN  15
 #define BUTTON_DEBOUNCE_US 20000
 
 static uint64_t button_debounce_tic_us;
@@ -21,16 +23,11 @@ static uint32_t button_press_counter;
 static bool button_pin_state;
 static bool button_pin_stable;
 
-static void button_pin_init()
-{
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(BUTTON_PIN);
-}
+static button_task_callback_t button_callback;
 
-void button_task_init(void)
+void button_task_init(button_task_callback_t on_press)
 {
-    button_pin_init();
+    button_callback = on_press;
 	button_debounce_state = BUTTON_RELEASED;
     button_press_counter = 0;
     button_pin_stable = true;
@@ -39,7 +36,7 @@ void button_task_init(void)
 void button_task_handle(void)
 {
     // читаем уровень: нажатая кнопка замыкает вывод на землю и даёт ноль
-    bool button_pin_state_changed = (button_pin_state != !gpio_get(BUTTON_PIN));
+    bool button_pin_state_changed = (button_pin_state != !platform_button_read());
     button_pin_state = (button_pin_state != button_pin_state_changed);
 
     // читаем часы
@@ -59,7 +56,10 @@ void button_task_handle(void)
             if (button_pin_state)
             {
                 button_press_counter++;
-                led_task_next_state();
+                if (button_callback != NULL) 
+                {
+                    button_callback();
+                }    
             }
             button_pin_stable = true;              
         }
