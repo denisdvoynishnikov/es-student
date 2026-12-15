@@ -1,3 +1,4 @@
+#pragma once
 #define FIRMWARE_NAME       "es-firmaware-template"
 #define FIRMWARE_VERSION    "0.0.1"
 
