@@ -13,18 +13,20 @@ static uint64_t half_period_us;
 static uint64_t last_toggle_us;
 static bool led_set;
 
-static const uint32_t half_period_store[] = {125000, 250000, 500000};
-static const uint32_t half_period_store_len = sizeof(half_period_store) / sizeof(half_period_store[0]);
-static uint32_t half_period_index;
+static uint32_t period_ms;
 
-bool led_task_set_period_ms(uint32_t period_ms)
+//static const uint32_t half_period_store[] = {125000, 250000, 500000};
+//static const uint32_t half_period_store_len = sizeof(half_period_store) / sizeof(half_period_store[0]);
+//static uint32_t half_period_index;
+
+bool led_task_set_period_ms(uint32_t new_period_ms)
 {
     // С нулевым полупериодом светодиод переключался бы
     // на каждой итерации: такой период не принимается
-    if (period_ms == 0) {
+    if (new_period_ms == 0) {
         return false;
     }
-
+    period_ms = new_period_ms;
     half_period_us = (uint64_t)period_ms * 1000 / 2;
     return true;
 }
@@ -33,7 +35,7 @@ void led_task_init(void)
 {
     half_period_us = LED_HALF_PERIOD_US;
     led_state = LED_STATE_BLINK;
-    half_period_index = 0;
+    //half_period_index = 0;
 }
 
 void led_task_set_state(led_state_t state)
@@ -75,7 +77,23 @@ void led_task_next_state(void)
 
 void led_task_next_period(void)
 {
-    half_period_us = half_period_store[++half_period_index % half_period_store_len];
+    // half_period_us = half_period_store[++half_period_index % half_period_store_len]; // с этим кодом проверка не работает !"№;%:?"
+    static const uint32_t periods_ms[] = { 250, 500, 1000 };
+    const uint32_t count = sizeof(periods_ms) / sizeof(periods_ms[0]);
+
+    // следующий за текущим; если текущего нет в круге — первый
+    uint32_t next = 0;
+    for (uint32_t i = 0; i < count; i++)
+    {
+        if (periods_ms[i] == period_ms)
+        {
+            next = (i + 1) % count;
+            break;
+        }
+    }
+
+    led_task_set_period_ms(periods_ms[next]);
+
 }
 
 void led_task_handle(void)
