@@ -3,133 +3,135 @@
 устройство: 2e8a:000a
 серийный номер: E66098F29B477B39
 порт: COM7
-начало: 2026-12-15T20:54:05
+начало: 2026-12-16T15:38:55
    0.000 --> 
-   0.554 --> help
-   0.555 <-- help
-   0.555 <-- help             list of commands
-   0.556 <-- info             device passport
-   0.556 <-- uptime           time since reset
-   0.556 <-- led_enable       turn led on
-   0.556 <-- led_disable      turn led off
-   0.556 <-- led_blink        blink led
-   0.617 <-- led_period       set blink period: led_period <period_ms>
-   0.617 <-- button           button state and presses
-   0.617 <-- pi_start         start pi calculation: pi_start [<terms>]
-   0.617 <-- pi               pi result or calculation state
-   0.617 <-- profiling        output all stopwatch results
-   0.617 <-- profiling_reset  reset all stopwatch results
-   1.614 --> info
-   1.675 <-- info
-   1.675 <-- name: es-firmaware-template
-   1.675 <-- version: 0.0.1
-   1.676 <-- project: 231-firmware-template
-   1.676 <-- repo: https://github.com/denisdvoynishnikov/es-student
-   1.676 <-- board: pico
-   1.676 <-- serial: E66098F29B477B39
-   1.676 <-- chip: manufacturer 0x927, part 0x0002, revision 1
-   1.676 <-- pico-sdk: 2.3.0
-   2.676 --> uptime
-   2.738 <-- uptime
-   2.738 <-- uptime: 183794 ms
-   3.731 -->    uptime    
-   3.793 <-- uptime
-   3.793 <-- uptime: 184849 ms
-   4.793 --> upx<BS>time
-   4.855 <-- upxtime
-   4.855 <-- error: unknown command 'upxtime', try help
-   5.853 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   5.912 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   5.912 <-- error: unknown command 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', try help
-   6.907 --> led_period 1 2 3 4 5
-   6.969 <-- led_period 1 2 3 4 5
-   6.969 <-- error: command longer than 63 characters or 4 arguments
-   7.964 --> blink
-   8.027 <-- blink
-   8.027 <-- error: unknown command 'blink', try help
-   9.025 --> led_enable
-   9.087 <-- led_enable
-   9.087 <-- led: on, period: 1000 ms
-  10.085 --> led_disable
-  10.147 <-- led_disable
-  10.147 <-- led: off, period: 1000 ms
-  11.143 --> led_period 2000
-  11.205 <-- led_period 2000
-  11.206 <-- led: off, period: 2000 ms
-  12.205 --> led_blink
-  12.266 <-- led_blink
-  12.267 <-- led: blink, period: 2000 ms
-  13.262 --> led_period
-  13.323 <-- led_period
-  13.324 <-- error: usage led_period <period_ms>
-  14.323 --> led_period 5x
-  14.384 <-- led_period 5x
-  14.384 <-- error: usage led_period <period_ms>
-  15.380 --> led_period -1
-  15.441 <-- led_period -1
-  15.442 <-- error: usage led_period <period_ms>
-  16.439 --> led_period 4294967296
-  16.501 <-- led_period 4294967296
-  16.501 <-- error: usage led_period <period_ms>
-  17.500 --> led_period 0
-  17.562 <-- led_period 0
-  17.562 <-- error: period_ms must be greater than 0
-  18.559 --> led_period 1000
-  18.621 <-- led_period 1000
-  18.621 <-- led: blink, period: 1000 ms
-  19.559 --> button
-  19.622 <-- button
-  19.622 <-- button: released, presses: 12
-  20.617 --> pi
-  20.680 <-- pi
-  20.680 <-- pi: not started
-  21.674 --> pi_start 0
-  21.737 <-- pi_start 0
-  21.737 <-- error: terms must be greater than 0
-  22.675 --> pi_start 5x
-  22.737 <-- pi_start 5x
-  22.737 <-- error: usage pi_start [<terms>]
-  23.682 --> pi_start 10 20
-  23.744 <-- pi_start 10 20
-  23.744 <-- error: usage pi_start [<terms>]
-  24.735 --> profiling_reset
-  24.796 <-- profiling_reset
-  25.792 --> pi_start
-  25.853 <-- pi_start
-  25.854 <-- pi: started, 1000000 terms
-  26.352 --> pi
-  26.415 <-- pi
-  26.415 <-- pi: running
-  26.911 --> pi_start 1000
-  26.974 <-- pi_start 1000
-  26.974 <-- error: pi is busy
-  27.472 --> uptime
-  27.534 <-- uptime
-  27.534 <-- uptime: 208593 ms
-  28.029 --> p
-  34.062 --> i
-  34.123 <-- pi
-  34.123 <-- pi: 3.141591654 in 4787 ms
-  35.121 --> profiling
-  35.123 <-- profiling
-  35.123 <-- loop       count 776366     mean 12.87 us  max 713 us
-  35.123 <-- command    count 776366     mean 2.40 us  max 281 us
-  35.123 <-- led        count 776366     mean 1.02 us  max 6 us
-  35.123 <-- button     count 776366     mean 0.75 us  max 20 us
-  35.183 <-- pi         count 776366     mean 6.57 us  max 536 us
-  36.180 --> pi_start 100000
-  36.243 <-- pi_start 100000
-  36.243 <-- pi: started, 100000 terms
-  37.240 --> pi
-  37.303 <-- pi
-  37.303 <-- pi: 3.141582654 in 477 ms
-  38.302 --> profiling_reset
-  38.363 <-- profiling_reset
-  39.360 --> profiling
-  39.362 <-- profiling
-  39.362 <-- loop       count 144805     mean 6.80 us  max 92 us
-  39.362 <-- command    count 144805     mean 2.39 us  max 84 us
-  39.362 <-- led        count 144805     mean 1.02 us  max 24 us
-  39.362 <-- button     count 144805     mean 0.75 us  max 7 us
-  39.423 <-- pi         count 144805     mean 0.50 us  max 1 us
-итог: отправлено кадров 36, принято строк 92
+   0.561 --> help
+   0.562 <-- help
+   0.562 <-- help             list of commands
+   0.563 <-- info             device passport
+   0.563 <-- uptime           time since reset
+   0.563 <-- led_enable       turn led on
+   0.563 <-- led_disable      turn led off
+   0.563 <-- led_blink        blink led
+   0.623 <-- led_period       set blink period: led_period <period_ms>
+   0.623 <-- button           button state and presses
+   0.623 <-- pi_start         start pi calculation: pi_start [<terms>]
+   0.623 <-- pi               pi result or calculation state
+   0.624 <-- profiling        output all stopwatch results
+   0.624 <-- profiling_reset  reset all stopwatch results
+   1.570 --> info
+   1.634 <-- info
+   1.634 <-- name: es-firmaware-template
+   1.634 <-- version: 0.0.1
+   1.635 <-- project: 231-firmware-template
+   1.635 <-- repo: https://github.com/denisdvoynishnikov/es-student
+   1.635 <-- board: pico
+   1.635 <-- serial: E66098F29B477B39
+   1.635 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   1.635 <-- pico-sdk: 2.3.0
+   2.631 --> uptime
+   2.694 <-- uptime
+   2.694 <-- uptime: 61805 ms
+   3.688 -->    uptime    
+   3.750 <-- uptime
+   3.750 <-- uptime: 62862 ms
+   4.688 --> upx<BS>time
+   4.751 <-- upx<BS> <BS>time
+   4.751 <-- uptime: 63862 ms
+   5.751 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.810 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.810 <-- error: unknown command 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', try help
+   6.754 --> led_period 1 2 3 4 5
+   6.816 <-- led_period 1 2 3 4 5
+   6.816 <-- error: command longer than 63 characters or 4 arguments
+   7.755 --> blink
+   7.816 <-- blink
+   7.816 <-- error: unknown command 'blink', try help
+   8.756 --> led_enable
+   8.820 <-- led_enable
+   8.820 <-- led: on, period 1000 ms
+   9.757 --> led_disable
+   9.820 <-- led_disable
+   9.820 <-- led: off, period 1000 ms
+  10.813 --> led_period 2000
+  10.874 <-- led_period 2000
+  10.874 <-- led: off, period 2000 ms
+  11.873 --> led_blink
+  11.933 <-- led_blink
+  11.934 <-- led: blink, period 2000 ms
+  12.932 --> led_period
+  12.994 <-- led_period
+  12.994 <-- error: usage led_period <period_ms>
+  13.933 --> led_period 5x
+  13.995 <-- led_period 5x
+  13.995 <-- error: usage led_period <period_ms>
+  14.992 --> led_period -1
+  15.055 <-- led_period -1
+  15.055 <-- error: usage led_period <period_ms>
+  15.995 --> led_period 4294967296
+  16.057 <-- led_period 4294967296
+  16.057 <-- error: usage led_period <period_ms>
+  17.054 --> led_period 0
+  17.116 <-- led_period 0
+  17.116 <-- error: period_ms must be greater than 0
+  18.113 --> led_period 1000
+  18.174 <-- led_period 1000
+  18.174 <-- led: blink, period 1000 ms
+  19.172 --> button
+  19.233 <-- button
+  19.234 <-- button: released, presses 0
+  20.231 --> pi
+  20.292 <-- pi
+  20.292 <-- pi: not started
+  21.290 --> pi_start 0
+  21.352 <-- pi_start 0
+  21.352 <-- error: terms must be greater than 0
+  22.349 --> pi_start 5x
+  22.410 <-- pi_start 5x
+  22.411 <-- error: usage pi_start [<terms>]
+  23.406 --> pi_start 10 20
+  23.468 <-- pi_start 10 20
+  23.468 <-- error: usage pi_start [<terms>]
+  24.468 --> profiling_reset
+  24.530 <-- profiling_reset
+  24.530 <-- profiling reset
+  25.527 --> pi_start
+  25.590 <-- pi_start
+  25.590 <-- pi: started, 1000000 terms
+  26.089 --> pi
+  26.151 <-- pi
+  26.151 <-- pi: running
+  26.648 --> pi_start 1000
+  26.711 <-- pi_start 1000
+  26.711 <-- error: pi is busy
+  27.150 --> uptime
+  27.213 <-- uptime
+  27.213 <-- uptime: 86327 ms
+  27.651 --> p
+  33.701 --> i
+  33.764 <-- pi
+  33.765 <-- pi: 3.141591654 in 4787 ms
+  34.762 --> profiling
+  34.763 <-- profiling
+  34.764 <-- loop       count 763744     mean 12.97 us  max 719 us
+  34.764 <-- command    count 763744     mean 2.40 us  max 301 us
+  34.764 <-- led        count 763744     mean 1.02 us  max 3 us
+  34.764 <-- button     count 763744     mean 0.75 us  max 26 us
+  34.825 <-- pi         count 763744     mean 6.67 us  max 543 us
+  35.763 --> pi_start 100000
+  35.826 <-- pi_start 100000
+  35.826 <-- pi: started, 100000 terms
+  36.822 --> pi
+  36.885 <-- pi
+  36.885 <-- pi: 3.141582654 in 477 ms
+  37.884 --> profiling_reset
+  37.946 <-- profiling_reset
+  37.946 <-- profiling reset
+  38.941 --> profiling
+  38.942 <-- profiling
+  38.942 <-- loop       count 144620     mean 6.80 us  max 137 us
+  38.942 <-- command    count 144620     mean 2.40 us  max 129 us
+  38.943 <-- led        count 144620     mean 1.02 us  max 7 us
+  38.943 <-- button     count 144620     mean 0.75 us  max 15 us
+  39.003 <-- pi         count 144620     mean 0.50 us  max 1 us
+итог: отправлено кадров 36, принято строк 94

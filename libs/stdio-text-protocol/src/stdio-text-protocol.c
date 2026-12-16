@@ -85,7 +85,7 @@ const command_t *stdio_text_protocol_handle(void)
         return &command;
     }
 
-    if (symbol == 0x08 || symbol == 0xFE)
+    if (symbol == 0x08 || symbol == 0x7F)
     {
         if (line_length > 0)
         {

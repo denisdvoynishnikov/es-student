@@ -65,7 +65,7 @@ static void print_led_state(void)
     //массив констант текста из enum
     static const char *const names[] = {"off", "on", "blink"};
     //форматка печати led: <состояние>, period <период> ms, состояние — off | on | blink
-    printf("led: %s, period: %lu ms\n", names[led_task_get_state()], (unsigned long)led_task_get_period_ms());
+    printf("led: %s, period %lu ms\n", names[led_task_get_state()], (unsigned long)led_task_get_period_ms());
     return;
 }
 
@@ -117,7 +117,7 @@ static void cmd_led_period(const command_t *command)
 static void cmd_button(const command_t *command)
 {
     static const char *const states[] = {"released", "pressed"};
-    printf("button: %s, presses: %u\n", button_task_is_pressed() ? states[1] : states[0], (unsigned)button_task_get_press_count());
+    printf("button: %s, presses %u\n", button_task_is_pressed() ? states[1] : states[0], (unsigned)button_task_get_press_count());
     return;
 }
 
@@ -199,6 +199,7 @@ static void cmd_profiling(const command_t *command)
 static void cmd_profiling_reset(const command_t *command)
 {
     profiling_reset();
+    printf("profiling reset\n");
 }
 
 const api_command_t api_commands[] = {
