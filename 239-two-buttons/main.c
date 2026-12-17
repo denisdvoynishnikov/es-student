@@ -27,8 +27,8 @@ int main()
     stdio_text_protocol_init();
 
     led_task_init();
-    button_task_init(BUTTON_GP15, led_task_next_state);
-    button_task_init(BUTTON_GP14, led_task_next_period);
+    button_task_init(BUTTON_GP15, led_task_next_state, led_task_blink_state);
+    button_task_init(BUTTON_GP14, led_task_next_period, NULL);
     pi_task_init();
 
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");

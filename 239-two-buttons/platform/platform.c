@@ -35,5 +35,5 @@ void platform_led_set(bool on)
 // нажата ли кнопка сейчас, без подавления дребезга
 bool platform_button_read(platform_button_t button)
 {
-    return gpio_get(button_pins[button]);
+    return !gpio_get(button_pins[button]);
 }

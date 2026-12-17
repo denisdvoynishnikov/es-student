@@ -9,87 +9,103 @@
 #include <stdbool.h>
 
 typedef enum {
-    BUTTON_RELEASED,
-    BUTTON_RISING,
-    BUTTON_PRESSED,
-    BUTTON_FALLING,
+    RELEASED,
+    PRESSING,
+    PRESSED,
+    RELEASING,
+    PRESSED2,
+    RELEASING2,
 } button_debounce_state_t;
 
-static button_debounce_state_t button_debounce_state;
-
 #define BUTTON_DEBOUNCE_MS 20
-
-//static uint64_t button_debounce_tic_us;
-//static uint32_t button_press_counter;
-//static bool button_pin_state;
-//static bool button_pin_stable;
-
-//static button_task_callback_t button_callback;
+#define BUTTON_LONG_PRESS_MS 1000
 
 typedef struct {
     //const char *name;
     uint32_t press_count;
     uint32_t press_tic_ms;
-    bool state_stable;
-    bool state;
-    button_task_callback_t press_call;
-    button_task_callback_t long_call;
-} button_ctrl_t;
+    button_debounce_state_t state;
+    button_task_callback_t on_press;
+    button_task_callback_t on_long_press;
+} button_state_t;
 
-static button_ctrl_t button_ctrl[PLATFORM_BUTTON_COUNT];
+static button_state_t button_state[PLATFORM_BUTTON_COUNT];
 
-void button_task_init(platform_button_t button, button_task_callback_t on_press)
+void button_task_init(platform_button_t button, button_task_callback_t on_press, button_task_callback_t on_long_press)
 {
-    button_ctrl[button].press_call = on_press;
-    button_ctrl[button].press_count = 0;
-    button_ctrl[button].state_stable = true;
-
-    button_debounce_state = BUTTON_RELEASED; 
+    button_state[button].on_press = on_press;
+    button_state[button].on_long_press = on_long_press;
+    button_state[button].press_count = 0;
+    button_state[button].state = RELEASED;
 }
 
-void button_ctrl_handle(int id)
+void button_ctrl(platform_button_t button)
 {
     uint32_t now_ms = systime_ms();
-    button_ctrl_t *bc = &button_ctrl[id];
+    button_state_t *bs = &button_state[button];
 
-    // читаем уровень: нажатая кнопка замыкает вывод на землю и даёт ноль
-    bool button_pin_state_changed = (bc->state != !platform_button_read(id));
-    bc->state = (bc->state != button_pin_state_changed);
-
-    if (bc->state_stable)
-    {
-        if (button_pin_state_changed) {
-            bc->press_tic_ms = now_ms;
-            bc->state_stable = false;
-        }
-    }
-    else
-    {
-        if (now_ms - bc->press_tic_ms > BUTTON_DEBOUNCE_MS)
-        {
-            if (bc->state)
-            {
-                bc->press_count++;
-                if (bc->press_call != NULL) 
-                {
-                    (bc->press_call)();
-                }    
-            }
-            bc->state_stable = true;              
-        }
-        
-        if (button_pin_state_changed)
-        {
-            bc->state_stable = true;  
-        }
-    }
+    bool button_pressed = platform_button_read(button);
     
-    switch (button_debounce_state)
+    switch (bs->state)
     {
-        case BUTTON_RELEASED:
-        case BUTTON_PRESSED:
-        case BUTTON_RISING:
-        case BUTTON_FALLING:
+        case RELEASED:
+            if (button_pressed) {
+                bs->press_tic_ms = now_ms;
+                bs->state = PRESSING;
+                LOG_DBG("goto PRESSING\n");
+            }
+            break;
+        case PRESSING:
+            if (!button_pressed) {
+                bs->state = RELEASED;
+                LOG_DBG("goto RELEASED\n");
+            } else if (now_ms - bs->press_tic_ms > BUTTON_DEBOUNCE_MS) {
+                bs->state = PRESSED;
+                LOG_DBG("goto PRESSED\n");
+            }
+            break;
+        case PRESSED:
+            if (!button_pressed) {
+                bs->press_tic_ms = now_ms;
+                bs->state = RELEASING;
+                LOG_DBG("goto RELEASING\n");
+            } else if (now_ms - bs->press_tic_ms >= BUTTON_LONG_PRESS_MS) {
+                bs->state = PRESSED2;
+                LOG_DBG("goto PRESSED2\n");
+                if (bs->on_long_press != NULL) {
+                    bs->on_long_press();
+                    LOG_DBG("call ON_LONG_PRESS\n");
+                }         
+            }
+            break;
+        case RELEASING:
+            if (button_pressed) {
+                bs->state = PRESSED;
+                LOG_DBG("goto PRESSED\n");
+            } else if (now_ms - bs->press_tic_ms > BUTTON_DEBOUNCE_MS) {
+                bs->state = RELEASED;
+                LOG_DBG("goto RELEASED\n");
+                if (bs->on_press != NULL) {
+                    bs->on_press();
+                    LOG_DBG("call ON_PRESS\n");
+                }
+            }
+            break;
+        case PRESSED2:
+            if (!button_pressed) {
+                bs->press_tic_ms = now_ms;
+                bs->state = RELEASING2;
+                LOG_DBG("goto RELEASING2\n");
+            }
+            break;
+        case RELEASING2:
+            if (button_pressed) {
+                bs->state = PRESSED2;
+                LOG_DBG("goto PRESSED2\n");
+            } else if (now_ms - bs->press_tic_ms > BUTTON_DEBOUNCE_MS) {
+                bs->state = RELEASED;
+                LOG_DBG("goto RELEASED\n");
+            }
     }
 }
 
@@ -97,16 +113,16 @@ void button_task_handle(void)
 {
     for(int i = 0; i < PLATFORM_BUTTON_COUNT; i++)
     {
-        button_ctrl_handle(i);
+        button_ctrl(i);
     }
 }
 
 bool button_task_is_pressed(platform_button_t button)
 {
-    return button_ctrl[button].state;
+    return button_state[button].state;
 } 
 
 uint32_t button_task_get_press_count(platform_button_t button)
 {
-    return button_ctrl[button].press_count;
+    return button_state[button].press_count;
 }

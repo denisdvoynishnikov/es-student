@@ -16,6 +16,7 @@ void led_task_handle(void);
 void led_task_set_state(led_state_t state);
 void led_task_next_state(void);
 void led_task_next_period(void);
+void led_task_blink_state(void);
 
 // false — период не принят
 bool led_task_set_period_ms(uint32_t period_ms);

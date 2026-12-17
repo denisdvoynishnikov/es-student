@@ -19,6 +19,10 @@ target_compile_definitions(profiling PUBLIC
     PROFILING_ENABLED=1
 )
 
+target_compile_definitions(logging PUBLIC
+    LOG_LEVEL=LOG_LEVEL_INF
+)
+
 ##########################################################
 # железо прибора: единственное место проекта с SDK
 add_library(platform STATIC
